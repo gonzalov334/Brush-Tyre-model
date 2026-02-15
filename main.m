@@ -23,7 +23,7 @@ RL_res = forces_vs_slip(R,fss,rss,m_rl,Cf_alpha,mu,Vx,omega);
 %% -------------- LONG. FORCE VS SLIP ANGLES PLOTS --------------
 figure
 tyres_res = tiledlayout(2,2);
-title(tyres_res,"Tyres Longitudinal Force VS Slip Angles")
+title(tyres_res,"Lateral Force VS Longitudinal Force")
 nexttile
 plot_tyres_res(FL_res(3,:),FL_res(1,:),"Front Left Tyre","Slip Angle (deg)","Longitudinal Force (N)")
 
@@ -35,6 +35,26 @@ plot_tyres_res(RL_res(3,:),RL_res(1,:),"Rear Left Tyre","Slip Angle (deg)","Long
 
 nexttile
 plot_tyres_res(RR_res(3,:),RR_res(1,:),"Rear Right Tyre","Slip Angle (deg)","Longitudinal Force (N)")
+
+%% -------------- FRICTION CIRCLE --------------
+figure
+tyres_res = tiledlayout(2,2);
+title(tyres_res,"Tyres Longitudinal Force VS Slip Angles")
+nexttile
+plot_tyres_res(FL_res(1,:),FL_res(2,:),"Front Left Tyre","Longitudinal Force (N)","Lateral Force (N)")
+axis equal
+
+nexttile
+plot_tyres_res(FR_res(1,:),FR_res(2,:),"Front Right Tyre","Longitudinal Force (N)","Lateral Force (N)")
+axis equal
+
+nexttile
+plot_tyres_res(RL_res(1,:),RL_res(2,:),"Rear Left Tyre","Longitudinal Force (N)","Lateral Force (N)")
+axis equal
+
+nexttile
+plot_tyres_res(RR_res(1,:),RR_res(2,:),"Rear Right Tyre","Longitudinal Force (N)","Lateral Force (N)")
+axis equal
 
 %% -------------- SELF ALIGNMENT MOMENT VS SLIP ANGLE --------------
 figure
@@ -68,9 +88,25 @@ plot_tyres_res(RL_res(3,:),RL_res(2,:),"Rear Left Tyre","Slip Angle (deg)","Late
 nexttile
 plot_tyres_res(RR_res(3,:),RR_res(2,:),"Rear Right Tyre","Slip Angle (deg)","Lateral Force (N)")
 
+%% -------------- SELF ALIGNMENT MOMENT VS LON. FORCE --------------
+figure
+tyres_forces = tiledlayout(2,2);
+title(tyres_forces,"Self Alignment Moment VS Long. Force")
+nexttile
+plot_tyres_res(FL_res(1,:),FL_res(4,:),"Front Left Tyre","Longitudinal Force (N)","Moment (N*m)")
+
+nexttile
+plot_tyres_res(FR_res(1,:),FR_res(4,:),"Front Right Tyre","Longitudinal Force (N)","Moment (N*m)")
+
+nexttile
+plot_tyres_res(RL_res(1,:),RL_res(4,:),"Rear Left Tyre","Longitudinal Force (N)","Moment (N*m)")
+
+nexttile
+plot_tyres_res(RR_res(1,:),RR_res(4,:),"Rear Right Tyre","Longitudinal Force (N)","Moment (N*m)")
+
 %% -------------- FUNCTIONS --------------
 function F_res = forces_vs_slip(R,fss,rss,m,Cf_alpha,mu,Vx,omega)
-    alpha = linspace(-50,50,500);
+    alpha = linspace(-20,20,500);
     Fx_r = zeros(size(alpha));
     Fy_r = zeros(size(alpha));
     Mz = zeros(size(alpha));
